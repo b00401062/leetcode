@@ -8,7 +8,7 @@ int longestValidParentheses(char* s) {
         }
     }
     int max = 0;
-    for (int i = 0; i <= len; i++) {
+    for (int i = 1; i <= len; i++) {
         if (dp[i] > max) {
             max = dp[i];
         }
