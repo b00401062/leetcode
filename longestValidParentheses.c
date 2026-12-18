@@ -1,13 +1,10 @@
 int longestValidParentheses(char* s) {
     int len = strlen(s);
+    s = memcpy((char*) malloc(len + 1) + 1, s, len) - 1;
     int* dp = (int*) calloc(len + 1, sizeof(int));
-    for (int i = 1; i < len; i++) {
-        if (s[i] == '(') {
-            continue;
-        } else if (s[i - 1] == '(') {
-            dp[i + 1] = dp[i - 1] + 2;
-        } else if (i - dp[i] >= 1 && s[i - dp[i] - 1] == '(') {
-            dp[i + 1] = dp[i] + dp[i - dp[i] - 1] + 2;
+    for (int i = 1; i <= len; i++) {
+        if (s[i] == ')' && s[i - dp[i - 1] - 1] == '(') {
+            dp[i] = dp[i - 1] + dp[i - dp[i - 1] - 2] + 2;
         }
     }
     int max = 0;
@@ -17,5 +14,6 @@ int longestValidParentheses(char* s) {
         }
     }
     free(dp);
+    free(s);
     return max;
 }
