@@ -4,7 +4,7 @@ struct ListNode {
 };
 
 struct ListNode* reverseKGroup(struct ListNode* head, int k) {
-    struct ListNode dummy = {0, head};
+    struct ListNode dummy = {val: 0, next: head};
     struct ListNode* prevGroupEnd = &dummy;
     struct ListNode* groupStart = head;
     while (TRUE) {
